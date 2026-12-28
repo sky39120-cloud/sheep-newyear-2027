@@ -161,7 +161,9 @@ img{max-width:100%}
 .relay-badge[hidden]{display:none}
 
 .to-line{
-  margin:10px 0 0;
+  margin:8px 0 0;
+  padding:2px 10px;
+  border-radius:12px;
   font-family:var(--serif);
   font-weight:700;
   font-size:22px;
@@ -170,9 +172,22 @@ img{max-width:100%}
   color:var(--ink);
   overflow-wrap:anywhere;
   word-break:keep-all;
+  cursor:pointer;
+  transition:background .15s ease;
+  touch-action:manipulation;
 }
+.to-line:hover{background:rgba(200,150,62,.10)}
+.to-line:active{background:rgba(200,150,62,.18)}
+.to-line:focus-visible{outline:2.5px solid rgba(200,150,62,.75);outline-offset:2px}
 .to-line .to-suffix{font-weight:400;color:var(--ink-soft);margin-left:1px}
 .to-line.is-placeholder #toName{color:var(--ink-faint);font-weight:400}
+.to-line .to-edit-hint{
+  display:inline-flex;align-items:center;margin-left:5px;
+  color:var(--ink-faint);opacity:.55;vertical-align:middle;
+  transition:opacity .15s ease,color .15s ease;
+}
+.to-line .to-edit-hint svg{display:block}
+.to-line:hover .to-edit-hint,.to-line:active .to-edit-hint,.to-line:focus-visible .to-edit-hint{opacity:1;color:#8A6322}
 
 .sheep-stage{
   position:relative;
@@ -336,6 +351,26 @@ img{max-width:100%}
   margin:6px 0 0;font-size:13px;font-weight:500;color:var(--red);line-height:1.4;
 }
 .field-error[hidden]{display:none}
+.to-extras{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:7px}
+.to-love-toggle{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  min-height:36px;padding:5px 12px;
+  border:1.5px solid rgba(200,150,62,.55);border-radius:999px;
+  background:#FFFDF8;color:#8A6322;
+  font-size:12.5px;font-weight:700;line-height:1.25;
+  cursor:pointer;
+  transition:border-color .15s, background .15s, color .15s, box-shadow .15s;
+  touch-action:manipulation;
+}
+.to-love-toggle:hover{background:#FFF7E4}
+.to-love-toggle:active{transform:scale(.98)}
+.to-love-toggle:focus-visible{outline:3px solid rgba(200,150,62,.75);outline-offset:2px}
+.to-love-toggle[aria-pressed="true"],.to-love-toggle.is-active{
+  border-color:var(--red);background:#FFF0E6;color:var(--red-deep);
+  box-shadow:0 0 0 2px rgba(184,52,42,.13);
+}
+.field-hint{margin:0;flex:1 1 190px;min-width:0;font-size:12px;line-height:1.5;color:var(--ink-soft);text-align:left;word-break:keep-all}
 .shake{animation:shake .36s ease}
 @keyframes shake{
   0%,100%{transform:translateX(0)}
@@ -484,8 +519,8 @@ img{max-width:100%}
         <span class="relay-badge" id="relayBadge" hidden></span>
       </div>
 
-      <p class="to-line is-placeholder" id="toLine">
-        <span id="toName">받는 분</span><span class="to-suffix" id="toSuffix">님께</span>
+      <p class="to-line is-placeholder" id="toLine" role="button" tabindex="0" aria-label="받는 분 이름 바꾸기" title="눌러서 받는 분 이름 바꾸기">
+        <span id="toName">받는 분</span><span class="to-suffix" id="toSuffix">님께</span><span class="to-edit-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.12 2.12 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg></span>
       </p>
 
       <div class="sheep-stage">
@@ -522,8 +557,12 @@ img{max-width:100%}
     </div>
 
     <div class="field">
-      <label for="toInput">받는 분 이름<span class="opt">선택</span></label>
-      <input class="input" id="toInput" type="text" maxlength="20" placeholder="예: 엄마, 김부장님, 우리 가족" autocomplete="off" enterkeyhint="next">
+      <label for="toInput">받는 분 이름<span class="opt">바꿀 수 있어요</span></label>
+      <input class="input" id="toInput" type="text" maxlength="20" placeholder="예: 영희, 엄마, 김부장님 (가족 대신 이름 입력)" autocomplete="off" enterkeyhint="next" aria-describedby="toHint">
+      <div class="to-extras">
+        <button class="to-love-toggle" id="toLoveToggle" type="button" aria-pressed="false">♡ 사랑하는</button>
+        <p class="field-hint" id="toHint">비워 두면 ‘받는 분께’, 적으면 ‘○○님께’로 바로 바뀌어요.</p>
+      </div>
     </div>
 
     <div class="field">
@@ -734,6 +773,7 @@ img{max-width:100%}
   var nameInput = $('nameInput');
   var nameError = $('nameError');
   var toInput = $('toInput');
+  var toLoveToggle = $('toLoveToggle');
   var msgInput = $('msgInput');
   var msgCount = $('msgCount');
   var shareBtn = $('shareBtn');
@@ -775,10 +815,19 @@ img{max-width:100%}
     }
     return false;
   }
+  var LOVE_WORD = '사랑하는';
+  var LOVE_PREFIX = LOVE_WORD + ' ';
   function toSuffixFor(name){
     if (/님$/.test(name)) return '께';
     if (/께$/.test(name)) return '';
     return '님께';
+  }
+  function hasLovePrefix(s){
+    return s.indexOf(LOVE_WORD) === 0;
+  }
+  function stripLovePrefix(s){
+    if (!hasLovePrefix(s)) return s;
+    return s.slice(LOVE_WORD.length).trim();
   }
   function baseUrl(){
     return location.href.split('#')[0].split('?')[0];
@@ -847,10 +896,14 @@ img{max-width:100%}
     }
 
     // recipient
-    if (view.to){
+    if (view.to && view.to !== LOVE_WORD){
       toLine.classList.remove('is-placeholder');
       toName.textContent = view.to;
       toSuffix.textContent = toSuffixFor(view.to);
+    } else if (view.to === LOVE_WORD){
+      toLine.classList.add('is-placeholder');
+      toName.textContent = '사랑하는 받는 분';
+      toSuffix.textContent = '께';
     } else {
       toLine.classList.add('is-placeholder');
       toName.textContent = '받는 분';
@@ -885,10 +938,14 @@ img{max-width:100%}
 
     // tab title
     var titleFrom = view.from || (view.sample ? SAMPLE_NAME : '');
-    var titleTo = view.to ? view.to + '님께 · ' : '';
-    document.title = titleFrom
-      ? titleTo + titleFrom + ' 올림 · 2027 정미년 새해 연하장'
-      : '2027 정미년 새해 연하장 · 새해 복 많이 받으세요';
+    var titleTo = (view.to && view.to !== LOVE_WORD) ? view.to + toSuffixFor(view.to) + ' · ' : '';
+    if (titleFrom){
+      document.title = titleTo + titleFrom + ' 올림 · 2027 정미년 새해 연하장';
+    } else if (titleTo){
+      document.title = titleTo + '2027 정미년 새해 연하장';
+    } else {
+      document.title = '2027 정미년 새해 연하장 · 새해 복 많이 받으세요';
+    }
   }
 
   function buildShareUrl(){
@@ -942,6 +999,11 @@ img{max-width:100%}
       var active = PRESETS[idx] && PRESETS[idx].msg === ed.msg;
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+
+    // love prefix toggle
+    var loveOn = hasLovePrefix(ed.to);
+    toLoveToggle.setAttribute('aria-pressed', loveOn ? 'true' : 'false');
+    toLoveToggle.classList.toggle('is-active', loveOn);
 
     // CTA state
     if (isReceived && editorOpen){
@@ -1008,6 +1070,20 @@ img{max-width:100%}
     try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
   }
 
+  function focusToField(){
+    try { toInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { toInput.scrollIntoView(); }
+    try { toInput.focus({ preventScroll: true }); } catch (e) { toInput.focus(); }
+  }
+
+  function editRecipient(){
+    if (!editorOpen){
+      openEditor();
+      setTimeout(focusToField, 60);
+    } else {
+      focusToField();
+    }
+  }
+
   function validateAndBuildUrl(){
     var name = clean(nameInput.value, 20);
     if (!name){
@@ -1029,6 +1105,33 @@ img{max-width:100%}
     } else {
       focusNameField();
     }
+  });
+
+  toLine.addEventListener('click', editRecipient);
+  toLine.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar'){
+      e.preventDefault();
+      editRecipient();
+    }
+  });
+
+  toLoveToggle.addEventListener('click', function(){
+    var raw = clean(toInput.value, 20);
+    var next;
+    if (hasLovePrefix(raw)){
+      next = stripLovePrefix(raw);
+    } else if (raw){
+      next = (LOVE_PREFIX + raw).slice(0, 20);
+    } else {
+      next = LOVE_PREFIX;
+    }
+    toInput.value = next;
+    try {
+      toInput.focus({ preventScroll: true });
+      var end = toInput.value.length;
+      toInput.setSelectionRange(end, end);
+    } catch (e) {}
+    renderAll();
   });
 
   resetBtn.addEventListener('click', function(){
@@ -1101,7 +1204,7 @@ img{max-width:100%}
   shareBtn.addEventListener('click', function(){
     var url = validateAndBuildUrl();
     if (!url) return;
-    var shareTitle = (ed.to ? ed.to + '님께 · ' : '') + '2027 정미년 새해 연하장';
+    var shareTitle = (ed.to && ed.to !== LOVE_WORD ? ed.to + toSuffixFor(ed.to) + ' · ' : '') + '2027 정미년 새해 연하장';
     var shareText = ed.from + '님이 보낸 2027 정미년 연하장이에요. 새해 복 많이 받으세요!';
     if (navigator.share){
       navigator.share({ title: shareTitle, text: shareText, url: url }).then(function(){
@@ -1285,9 +1388,12 @@ img{max-width:100%}
     // 5. recipient line
     var toY = yAfter + 66;
     var toText, toColor;
-    if (data.to){
+    if (data.to && data.to !== LOVE_WORD){
       toText = data.to + toSuffixFor(data.to);
       toColor = '#3A261E';
+    } else if (data.to === LOVE_WORD){
+      toText = '사랑하는 받는 분께';
+      toColor = '#B5A08F';
     } else {
       toText = '소중한 분께';
       toColor = '#B5A08F';
