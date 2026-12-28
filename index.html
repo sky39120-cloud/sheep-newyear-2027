@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 정미년 새해 연하장 · 새해 복 많이 받으세요</title>
+<meta name="description" content="2027 정미년(붉은 양의 해) 아기 양 연하장. 보내는 사람 이름을 넣어 소중한 분께 전하고, 받은 분이 내 이름을 얹어 다시 이어 보낼 수 있어요.">
+<meta name="theme-color" content="#FAF4E8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2027 정미년 연하장">
+<meta property="og:title" content="2027 정미년 새해 복 많이 받으세요 🐑">
+<meta property="og:description" content="보내는 사람 이름을 넣어 전하는 연하장. 받은 분이 내 이름으로 다시 이어 보낼 수 있어요.">
+<meta property="og:image" content="https://sky39120-cloud.github.io/sheep-newyear-2027/assets/og-newyear-2027.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="따뜻한 한지 배경 위 세배하는 아기 양과 2027 정미년 새해 복 많이 받으세요 문구">
+<meta property="og:url" content="https://sky39120-cloud.github.io/sheep-newyear-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 정미년 새해 복 많이 받으세요 🐑">
+<meta name="twitter:description" content="보내는 사람 이름을 넣어 전하는 연하장. 받은 분이 내 이름으로 다시 이어 보낼 수 있어요.">
+<meta name="twitter:image" content="https://sky39120-cloud.github.io/sheep-newyear-2027/assets/og-newyear-2027.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B8342A'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23FFF4E2' font-family='serif'%3E%E7%BE%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="./assets/sebae.png">
+<style>
+:root{
+  --cream:#FAF4E8;
+  --paper:#FFFBF2;
+  --red:#B8342A;
+  --red-deep:#92261F;
+  --gold:#C8963E;
+  --gold-light:#E7CC97;
+  --ink:#3A261E;
+  --ink-soft:#6E5548;
+  --ink-faint:#A6927F;
+  --serif:'Gowun Batang','Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Batang',serif;
+  --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Hiragino Sans',sans-serif;
+  --shadow:0 18px 40px -18px rgba(90,45,25,.35),0 4px 12px rgba(90,45,25,.08);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  color:var(--ink);
+  font-family:var(--sans);
+  background-color:var(--cream);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .60 0 0 0 0 .46 0 0 0 0 .28 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 70% at 50% 0%, #FFFBF2 0%, rgba(250,244,232,0) 62%),
+    radial-gradient(95% 60% at 50% 100%, #F0E2CA 0%, rgba(250,244,232,0) 72%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input,textarea{font:inherit}
+img{max-width:100%}
+
+/* ---------- floating petals ---------- */
+.petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal{
+  position:absolute;top:-30px;left:var(--x);
+  width:13px;height:13px;border-radius:0 62% 0 62%;
+  background:linear-gradient(135deg,#F4DDA6,#D2A249);
+  opacity:.42;
+  animation:fall var(--d,16s) linear infinite;
+  animation-delay:var(--delay,0s);
+}
+.petal:nth-child(2n){width:10px;height:10px;opacity:.34}
+.petal:nth-child(3n){width:15px;height:15px;opacity:.28}
+@keyframes fall{
+  0%{transform:translate3d(0,-30px,0) rotate(0deg)}
+  25%{transform:translate3d(20px,26vh,0) rotate(140deg)}
+  50%{transform:translate3d(-10px,52vh,0) rotate(280deg)}
+  75%{transform:translate3d(22px,78vh,0) rotate(420deg)}
+  100%{transform:translate3d(-8px,108vh,0) rotate(560deg)}
+}
+.bg-deco{display:none;position:fixed;pointer-events:none;z-index:0;opacity:.5}
+.bg-deco use{fill:#E2B45E}
+@media (min-width:1080px){
+  .bg-deco{display:block}
+  .bg-deco.left{left:calc(50% - 560px);top:90px;width:150px;height:150px;transform:rotate(-14deg)}
+  .bg-deco.right{right:calc(50% - 600px);bottom:60px;width:190px;height:190px;transform:rotate(18deg);opacity:.42}
+}
+
+/* ---------- layout ---------- */
+.wrap{
+  position:relative;z-index:1;
+  width:100%;max-width:472px;
+  margin:0 auto;
+  padding:10px 14px 40px;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ---------- card ---------- */
+.card{
+  position:relative;
+  margin:0;
+  padding:18px 18px 15px;
+  text-align:center;
+  border:2px solid var(--red);
+  border-radius:16px;
+  background:
+    radial-gradient(120% 65% at 50% 0%, #FFFDF7 0%, rgba(255,251,242,0) 68%),
+    linear-gradient(180deg,#FFFCF5 0%,#FBF2E1 100%);
+  box-shadow:var(--shadow), inset 0 0 0 1px rgba(255,255,255,.6);
+  overflow:hidden;
+  animation:cardIn .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.card::before{
+  content:"";position:absolute;inset:6px;z-index:0;pointer-events:none;
+  border:1.2px solid rgba(200,150,62,.72);
+  border-radius:10px;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(12px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+.corner{position:absolute;width:30px;height:30px;z-index:2;pointer-events:none}
+.corner.tl{top:9px;left:9px}
+.corner.tr{top:9px;right:9px;transform:rotate(72deg)}
+.corner.bl{bottom:9px;left:9px;transform:rotate(-72deg)}
+.corner.br{bottom:9px;right:9px;transform:rotate(180deg)}
+.card-inner{position:relative;z-index:1}
+
+.card-top{display:flex;flex-direction:column;align-items:center;gap:7px}
+.seal-badge{
+  display:inline-block;
+  padding:6px 15px 6px 16px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#C64235,#A62C23);
+  color:#FFF6E6;
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:13.5px;
+  letter-spacing:.08em;
+  line-height:1.25;
+  box-shadow:0 3px 0 rgba(120,25,18,.32), inset 0 1px 0 rgba(255,255,255,.28);
+  animation:stampIn .55s cubic-bezier(.2,1.3,.4,1) .1s both;
+}
+@keyframes stampIn{
+  from{opacity:0;transform:scale(1.25) rotate(-3deg)}
+  to{opacity:1;transform:none}
+}
+.relay-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 11px;
+  border-radius:999px;
+  border:1px solid rgba(200,150,62,.6);
+  background:rgba(200,150,62,.13);
+  color:#8A6322;
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:12.5px;
+  line-height:1.35;
+  letter-spacing:.01em;
+}
+.relay-badge[hidden]{display:none}
+
+.to-line{
+  margin:10px 0 0;
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:22px;
+  line-height:1.3;
+  letter-spacing:.01em;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+.to-line .to-suffix{font-weight:400;color:var(--ink-soft);margin-left:1px}
+.to-line.is-placeholder #toName{color:var(--ink-faint);font-weight:400}
+
+.sheep-stage{
+  position:relative;
+  height:238px;
+  margin:4px auto 2px;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.sheep-stage::after{
+  content:"";position:absolute;left:50%;bottom:3px;z-index:0;
+  width:62%;height:15px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center, rgba(120,70,40,.24), rgba(120,70,40,0) 70%);
+  border-radius:50%;
+}
+.sheep-stage.is-wide .sheep-img{width:100%;height:auto;max-height:238px}
+.sheep-stage.is-wide::after{width:76%}
+.sheep-img{
+  position:relative;z-index:1;
+  height:100%;width:auto;max-width:100%;
+  object-fit:contain;display:block;
+  transform-origin:50% 100%;
+  animation:breathe 4.6s ease-in-out infinite;
+  filter:drop-shadow(0 6px 10px rgba(120,70,40,.12));
+  will-change:transform;
+}
+.sheep-img.swap{animation:sheepSwap .32s ease, breathe 4.6s ease-in-out .32s infinite}
+@keyframes breathe{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-6px) scale(1.016)}
+}
+@keyframes sheepSwap{
+  0%{opacity:.35;transform:scale(.94)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+.greeting{
+  margin:4px 0 0;
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:30px;
+  line-height:1.3;
+  letter-spacing:.01em;
+  color:var(--ink);
+  word-break:keep-all;
+}
+.card-msg{
+  margin:8px auto 0;max-width:300px;
+  font-size:14.5px;line-height:1.7;
+  color:var(--ink-soft);
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.sign-row{
+  margin-top:10px;padding:0 20px;
+  display:flex;align-items:center;justify-content:center;gap:11px;
+}
+.stamp{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;
+  border-radius:7px;
+  background:linear-gradient(160deg,#C64235,#A52A21);
+  color:#FFF4E2;
+  font-family:var(--serif);font-weight:700;font-size:23px;line-height:1;
+  box-shadow:inset 0 0 0 2px rgba(255,240,220,.4), inset 0 0 0 3.5px #B8342A, 0 2px 4px rgba(120,25,18,.3);
+  transform:rotate(-4deg);
+}
+.sign-name{
+  font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.3;
+  color:var(--ink);overflow-wrap:anywhere;word-break:keep-all;
+}
+.sign-name .sign-suffix{font-weight:400;font-size:18px;color:var(--ink-soft);margin-left:2px}
+.sign-name.is-placeholder #fromName{color:var(--ink-faint);font-weight:400}
+.preview-note{
+  display:inline-block;margin:10px 26px 0;max-width:calc(100% - 52px);
+  padding:5px 11px;
+  border:1px dashed rgba(200,150,62,.55);border-radius:8px;
+  background:rgba(200,150,62,.1);
+  font-size:12px;line-height:1.45;color:#8F6330;
+}
+.preview-note[hidden]{display:none}
+
+/* ---------- top CTA ---------- */
+.actions{margin:16px 0 0}
+.btn{
+  appearance:none;-webkit-appearance:none;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:52px;padding:12px 16px;
+  border:0;border-radius:14px;
+  font-family:var(--sans);font-weight:700;font-size:16px;line-height:1.3;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease, opacity .2s;
+  touch-action:manipulation;
+}
+.btn:active{transform:translateY(1px) scale(.992)}
+.btn:focus-visible{outline:3px solid rgba(200,150,62,.75);outline-offset:2px}
+.btn[disabled]{opacity:.62;cursor:wait}
+.btn-primary{
+  background:linear-gradient(180deg,#C64235,#A92E25);
+  color:#FFF7EA;
+  box-shadow:0 10px 20px -10px rgba(150,35,25,.75), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn-secondary{
+  background:#FFFDF7;color:var(--ink);
+  border:1.5px solid rgba(184,52,42,.35);
+  box-shadow:0 4px 12px -8px rgba(90,45,25,.35);
+}
+.btn-gold{
+  background:linear-gradient(180deg,#F5E5C4,#E8CE9A);
+  color:#5A3A12;
+  border:1.5px solid rgba(200,150,62,.68);
+  box-shadow:0 8px 16px -10px rgba(150,100,30,.55), inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+/* ---------- editor ---------- */
+.editor{
+  margin-top:12px;
+  padding:16px 14px 16px;
+  border:1.5px solid rgba(200,150,62,.5);
+  border-radius:18px;
+  background:rgba(255,253,247,.88);
+  box-shadow:0 12px 28px -20px rgba(90,45,25,.45);
+  animation:panelIn .32s ease both;
+}
+.editor[hidden]{display:none}
+@keyframes panelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.editor h2{
+  flex:1 1 auto;min-width:0;margin:0;
+  font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.3;
+  color:var(--ink);letter-spacing:.01em;
+}
+.link-reset{
+  flex:0 0 auto;
+  min-height:44px;padding:6px 4px;
+  background:none;border:0;cursor:pointer;
+  color:#8A6322;font-size:12.5px;font-weight:500;
+  text-decoration:underline;text-underline-offset:3px;
+  white-space:nowrap;
+}
+.editor-context{margin:2px 0 4px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.editor-context:empty{display:none}
+
+.field{margin-top:13px;text-align:left}
+.field label{display:block;margin-bottom:6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.field label .req{color:var(--red);margin-left:2px}
+.field label .opt{margin-left:5px;font-weight:400;color:var(--ink-faint);font-size:12px}
+.input,.textarea{
+  display:block;width:100%;
+  padding:12px 13px;
+  border:1.5px solid rgba(184,52,42,.28);border-radius:12px;
+  background:#FFFDF8;color:var(--ink);
+  font-size:16px;line-height:1.5;
+  transition:border-color .15s, box-shadow .15s;
+}
+.input{min-height:50px}
+.textarea{min-height:84px;resize:vertical;line-height:1.6}
+.input::placeholder,.textarea::placeholder{color:#B5A392}
+.input:focus,.textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,150,62,.22)}
+.input[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 3px rgba(184,52,42,.16)}
+.field-error{
+  display:flex;align-items:center;gap:5px;
+  margin:6px 0 0;font-size:13px;font-weight:500;color:var(--red);line-height:1.4;
+}
+.field-error[hidden]{display:none}
+.shake{animation:shake .36s ease}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+.msg-meta{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:11.5px;color:var(--ink-faint)}
+
+.pose-group{margin-top:0}
+.pose-group + .pose-group{margin-top:13px;padding-top:12px;border-top:1px dashed rgba(200,150,62,.4)}
+.pose-group-head{display:flex;align-items:center;gap:6px;margin:0 0 7px;padding:0 1px}
+.pose-group-title{font-size:13px;font-weight:700;line-height:1.3;color:var(--ink)}
+.pose-group-count{
+  display:inline-block;padding:1px 7px;border-radius:999px;
+  border:1px solid rgba(200,150,62,.45);background:rgba(200,150,62,.13);
+  color:#8A6322;font-size:11px;font-weight:700;line-height:1.55;
+}
+.pose-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pose-opt{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
+  min-height:88px;padding:8px 2px 6px;
+  border:1.5px solid rgba(184,52,42,.2);border-radius:14px;
+  background:#FFFDF8;color:var(--ink-soft);
+  font-size:11.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;
+  cursor:pointer;
+  transition:border-color .15s, background .15s, box-shadow .15s, color .15s;
+}
+.pose-opt span{display:block;max-width:100%;text-align:center;overflow-wrap:anywhere;word-break:break-word}
+.pose-opt img{height:50px;width:auto;max-width:100%;object-fit:contain;pointer-events:none;display:block}
+.pose-opt:focus-visible{outline:3px solid rgba(200,150,62,.75);outline-offset:2px}
+.pose-opt[aria-pressed="true"]{
+  border-color:var(--red);background:#FFF5E9;color:var(--red-deep);
+  box-shadow:0 0 0 2px rgba(184,52,42,.16), 0 5px 10px -7px rgba(150,35,25,.45);
+}
+.pose-opt[aria-pressed="true"]::after{
+  content:"✓";position:absolute;top:-7px;right:-5px;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--red);color:#fff;font-size:11px;font-weight:700;
+  box-shadow:0 2px 5px rgba(0,0,0,.22);
+}
+
+.presets{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.preset{
+  display:flex;align-items:flex-start;gap:8px;width:100%;min-height:44px;
+  padding:9px 11px;text-align:left;
+  border:1.5px solid rgba(184,52,42,.18);border-radius:12px;
+  background:#FFFDF8;color:var(--ink-soft);
+  font-size:12.5px;line-height:1.5;cursor:pointer;
+  transition:border-color .15s, background .15s, box-shadow .15s, color .15s;
+}
+.preset:focus-visible{outline:3px solid rgba(200,150,62,.75);outline-offset:2px}
+.preset .tag{
+  flex:0 0 auto;margin-top:1px;padding:1px 6px;border-radius:6px;
+  background:rgba(184,52,42,.08);color:var(--red);font-weight:700;font-size:11.5px;
+}
+.preset[aria-pressed="true"]{
+  border-color:var(--gold);background:#FFF7E4;color:var(--ink);
+  box-shadow:0 0 0 2px rgba(200,150,62,.18);
+}
+
+.share-group{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.link-box{margin-top:12px;text-align:left}
+.link-box label{display:block;margin-bottom:5px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.link-out{
+  display:block;width:100%;min-height:58px;padding:9px 10px;
+  border:1px dashed rgba(200,150,62,.65);border-radius:10px;
+  background:#F7F0E2;color:#5A4033;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;line-height:1.5;
+  word-break:break-all;resize:none;
+}
+.link-out:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,150,62,.2)}
+.link-box .hint{margin:4px 0 0;font-size:11.5px;color:var(--ink-faint)}
+
+.foot{
+  margin:26px 0 0;text-align:center;
+  font-family:var(--serif);font-size:12.5px;letter-spacing:.14em;color:#A98B62;
+}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:50;
+  max-width:calc(100vw - 32px);
+  padding:12px 18px;border-radius:999px;
+  background:#3A261E;color:#FFF8EC;
+  font-size:14px;font-weight:500;line-height:1.45;text-align:center;
+  box-shadow:0 12px 30px rgba(40,20,10,.35);
+  opacity:0;transform:translate(-50%,20px);pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .petals{display:none}
+  .sheep-img{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="blossom" viewBox="0 0 40 40">
+    <g fill="#E2B45E">
+      <ellipse cx="20" cy="9.5" rx="5.4" ry="7.6"/>
+      <ellipse cx="20" cy="9.5" rx="5.4" ry="7.6" transform="rotate(72 20 20)"/>
+      <ellipse cx="20" cy="9.5" rx="5.4" ry="7.6" transform="rotate(144 20 20)"/>
+      <ellipse cx="20" cy="9.5" rx="5.4" ry="7.6" transform="rotate(216 20 20)"/>
+      <ellipse cx="20" cy="9.5" rx="5.4" ry="7.6" transform="rotate(288 20 20)"/>
+    </g>
+    <circle cx="20" cy="20" r="3.8" fill="#B8342A"/>
+    <circle cx="20" cy="20" r="1.4" fill="#F4D58A"/>
+  </symbol>
+</svg>
+
+<div class="petals" aria-hidden="true">
+  <span class="petal" style="--x:6%;--d:17s;--delay:-2s"></span>
+  <span class="petal" style="--x:19%;--d:21s;--delay:-11s"></span>
+  <span class="petal" style="--x:33%;--d:15s;--delay:-6s"></span>
+  <span class="petal" style="--x:48%;--d:23s;--delay:-15s"></span>
+  <span class="petal" style="--x:63%;--d:18s;--delay:-4s"></span>
+  <span class="petal" style="--x:76%;--d:20s;--delay:-9s"></span>
+  <span class="petal" style="--x:88%;--d:16s;--delay:-13s"></span>
+  <span class="petal" style="--x:95%;--d:24s;--delay:-19s"></span>
+</div>
+<svg class="bg-deco left" aria-hidden="true"><use href="#blossom"/></svg>
+<svg class="bg-deco right" aria-hidden="true"><use href="#blossom"/></svg>
+
+<main class="wrap">
+
+  <section class="card" id="card" aria-label="2027 정미년 새해 연하장">
+    <svg class="corner tl" aria-hidden="true"><use href="#blossom"/></svg>
+    <svg class="corner tr" aria-hidden="true"><use href="#blossom"/></svg>
+    <svg class="corner bl" aria-hidden="true"><use href="#blossom"/></svg>
+    <svg class="corner br" aria-hidden="true"><use href="#blossom"/></svg>
+
+    <div class="card-inner">
+      <div class="card-top">
+        <span class="seal-badge" id="sealBadge">2027 丁未年 · 붉은 양의 해</span>
+        <span class="relay-badge" id="relayBadge" hidden></span>
+      </div>
+
+      <p class="to-line is-placeholder" id="toLine">
+        <span id="toName">받는 분</span><span class="to-suffix" id="toSuffix">님께</span>
+      </p>
+
+      <div class="sheep-stage">
+        <img class="sheep-img" id="sheepImg" src="./assets/sebae.png" width="599" height="640" alt="한복 입고 세배하는 2027 정미년 아기 양" decoding="async">
+      </div>
+
+      <h1 class="greeting">새해 복 많이 받으세요</h1>
+      <p class="card-msg" id="msgText">2027년 정미년, 따뜻한 웃음과 좋은 일들이 가득한 한 해 되세요.</p>
+
+      <div class="sign-row">
+        <span class="stamp" aria-hidden="true">福</span>
+        <span class="sign-name" id="signName"><span id="fromName">구름나루</span><span class="sign-suffix"> 올림</span></span>
+      </div>
+
+      <p class="preview-note" id="previewNote" hidden>지금은 미리보기예요 · 아래에서 내 이름을 넣어 보세요</p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="ctaBtn" type="button">💌 내 이름으로 다른 분께 전달하기</button>
+  </div>
+
+  <section class="editor" id="editor" aria-labelledby="editorTitle" hidden>
+    <div class="editor-head">
+      <h2 id="editorTitle">내 이름으로 전달하기</h2>
+      <button class="link-reset" id="resetBtn" type="button">↩ 원본으로 다시 보기</button>
+    </div>
+    <p class="editor-context" id="editorContext"></p>
+
+    <div class="field">
+      <label for="nameInput">보내는 사람 이름<span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id="nameInput" type="text" maxlength="20" placeholder="예: 홍길동" autocomplete="off" enterkeyhint="next" aria-describedby="nameError">
+      <p class="field-error" id="nameError" role="alert" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="toInput">받는 분 이름<span class="opt">선택</span></label>
+      <input class="input" id="toInput" type="text" maxlength="20" placeholder="예: 엄마, 김부장님, 우리 가족" autocomplete="off" enterkeyhint="next">
+    </div>
+
+    <div class="field">
+      <label id="poseLabel">아기 양 포즈</label>
+      <div class="pose-group">
+        <div class="pose-group-head"><span class="pose-group-title" id="poseGroupHanbok">한복 에디션</span><span class="pose-group-count">8종</span></div>
+        <div class="pose-grid" role="group" aria-labelledby="poseGroupHanbok">
+          <button class="pose-opt" type="button" data-pose="girl-saekdong" aria-pressed="false">
+            <img src="./assets/hanbok-girl-saekdong.png" alt="" loading="lazy" width="35" height="50"><span>여아 색동</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="girl-dangui" aria-pressed="false">
+            <img src="./assets/hanbok-girl-dangui.png" alt="" loading="lazy" width="34" height="50"><span>여아 당의</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="girl-jokduri" aria-pressed="false">
+            <img src="./assets/hanbok-girl-jokduri.png" alt="" loading="lazy" width="35" height="50"><span>여아 족두리</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="boy-bokgeon" aria-pressed="false">
+            <img src="./assets/hanbok-boy-bokgeon.png" alt="" loading="lazy" width="34" height="50"><span>남아 복건</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="boy-gat" aria-pressed="false">
+            <img src="./assets/hanbok-boy-gat.png" alt="" loading="lazy" width="35" height="50"><span>남아 도령</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="boy-kkachi" aria-pressed="false">
+            <img src="./assets/hanbok-boy-kkachi.png" alt="" loading="lazy" width="39" height="50"><span>까치두루마기</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="king" aria-pressed="false">
+            <img src="./assets/hanbok-king.png" alt="" loading="lazy" width="33" height="50"><span>곤룡포 왕</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="couple" aria-pressed="false">
+            <img src="./assets/hanbok-couple.png" alt="" loading="lazy" width="50" height="33"><span>커플 세배</span>
+          </button>
+        </div>
+      </div>
+      <div class="pose-group">
+        <div class="pose-group-head"><span class="pose-group-title" id="poseGroupBasic">기본 설날</span><span class="pose-group-count">4종</span></div>
+        <div class="pose-grid" role="group" aria-labelledby="poseGroupBasic">
+          <button class="pose-opt" type="button" data-pose="sebae" aria-pressed="true">
+            <img src="./assets/sebae.png" alt="" loading="lazy" width="47" height="50"><span>세배</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="bokjumeoni" aria-pressed="false">
+            <img src="./assets/bokjumeoni.png" alt="" loading="lazy" width="38" height="50"><span>복주머니</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="tteokguk" aria-pressed="false">
+            <img src="./assets/tteokguk.png" alt="" loading="lazy" width="41" height="50"><span>떡국</span>
+          </button>
+          <button class="pose-opt" type="button" data-pose="gold-coin" aria-pressed="false">
+            <img src="./assets/gold-coin.png" alt="" loading="lazy" width="39" height="50"><span>금화</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="msgInput">새해 덕담</label>
+      <textarea class="textarea" id="msgInput" maxlength="140" rows="3" placeholder="따뜻한 새해 인사를 적어 주세요"></textarea>
+      <div class="msg-meta">
+        <span>추천 문구를 누르거나 직접 적어 보세요</span>
+        <span id="msgCount">0/140</span>
+      </div>
+      <div class="presets" role="group" aria-label="추천 덕담 문구">
+        <button class="preset" type="button" data-preset="0" aria-pressed="false">
+          <span class="tag">새해</span><span class="txt">2027년 정미년, 따뜻한 웃음과 좋은 일들이 가득한 한 해 되세요.</span>
+        </button>
+        <button class="preset" type="button" data-preset="1" aria-pressed="false">
+          <span class="tag">가족</span><span class="txt">오래오래 건강하시고 웃음 가득한 새해 보내세요. 새해 복 많이 받으세요!</span>
+        </button>
+        <button class="preset" type="button" data-preset="2" aria-pressed="false">
+          <span class="tag">한복</span><span class="txt">한복 입고 세배하듯, 온 가족 웃음꽃 피는 설 명절 보내세요.</span>
+        </button>
+        <button class="preset" type="button" data-preset="3" aria-pressed="false">
+          <span class="tag">복주머니</span><span class="txt">복주머니처럼 크고 작은 복이 차곡차곡 쌓이는 한 해 보내세요.</span>
+        </button>
+        <button class="preset" type="button" data-preset="4" aria-pressed="false">
+          <span class="tag">떡국</span><span class="txt">따뜻한 떡국처럼 든든하고 건강한 새해, 늘 평안하시길 바랍니다.</span>
+        </button>
+        <button class="preset" type="button" data-preset="5" aria-pressed="false">
+          <span class="tag">금화</span><span class="txt">붉은 양의 해, 하시는 일마다 반짝이는 결실과 행운이 함께하세요.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="share-group">
+      <button class="btn btn-primary" id="shareBtn" type="button">🔗 내 이름으로 링크 공유하기</button>
+      <button class="btn btn-secondary" id="copyBtn" type="button">📋 링크 복사하기</button>
+      <button class="btn btn-gold" id="saveBtn" type="button">🖼️ 카드로 이미지 저장 (PNG)</button>
+    </div>
+
+    <div class="link-box">
+      <label for="linkOut">공유될 링크</label>
+      <textarea class="link-out" id="linkOut" rows="3" readonly placeholder="보내는 분 이름을 입력하면 전달할 링크가 여기에 나타나요."></textarea>
+      <p class="hint">길게 눌러 직접 복사할 수도 있어요. 받은 분은 자기 이름으로 한 번 더 이어 보낼 수 있어요.</p>
+    </div>
+  </section>
+
+  <footer class="foot">2027 정미년 연하장</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- data ---------------- */
+  var POSES = {
+    'girl-saekdong': {
+      img: './assets/hanbok-girl-saekdong.png', w: 448, h: 640,
+      label: '여아 색동', group: 'hanbok',
+      alt: '색동저고리와 다홍 치마를 입은 2027 정미년 아기 양',
+      msg: '색동저고리처럼 알록달록 즐거운 일이 가득한 한 해 되세요.'
+    },
+    'girl-dangui': {
+      img: './assets/hanbok-girl-dangui.png', w: 435, h: 640,
+      label: '여아 당의', group: 'hanbok',
+      alt: '옥색 당의와 자홍 치마를 입은 2027 정미년 아기 양',
+      msg: '옥색 당의처럼 맑고 고운 기운이 늘 함께하는 새해 보내세요.'
+    },
+    'girl-jokduri': {
+      img: './assets/hanbok-girl-jokduri.png', w: 451, h: 640,
+      label: '여아 족두리', group: 'hanbok',
+      alt: '족두리 쓰고 매화 가지를 든 2027 정미년 아기 양',
+      msg: '매화꽃이 피듯 환한 웃음이 피어나는 한 해 되세요.'
+    },
+    'boy-bokgeon': {
+      img: './assets/hanbok-boy-bokgeon.png', w: 441, h: 640,
+      label: '남아 복건', group: 'hanbok',
+      alt: '복건 쓰고 남색 배자를 입은 2027 정미년 아기 양',
+      msg: '복건 쓰고 웃는 아이처럼, 새해엔 좋은 소식만 가득하길 바랍니다.'
+    },
+    'boy-gat': {
+      img: './assets/hanbok-boy-gat.png', w: 444, h: 640,
+      label: '남아 도령', group: 'hanbok',
+      alt: '갓 쓰고 부채를 든 2027 정미년 아기 양',
+      msg: '부채 한 번 펴듯 시원하게, 하시는 일 모두 활짝 풀리는 새해 되세요.'
+    },
+    'boy-kkachi': {
+      img: './assets/hanbok-boy-kkachi.png', w: 493, h: 640,
+      label: '까치두루마기', group: 'hanbok',
+      alt: '까치두루마기 입고 복주머니를 안은 2027 정미년 아기 양',
+      msg: '까치복주머니처럼 복과 기쁨이 듬뿍 담기는 한 해 보내세요.'
+    },
+    'king': {
+      img: './assets/hanbok-king.png', w: 427, h: 640,
+      label: '곤룡포 왕', group: 'hanbok',
+      alt: '곤룡포와 익선관을 차려입은 2027 정미년 아기 양',
+      msg: '곤룡포처럼 기품 있게, 새해엔 원하는 일 다 이루시길 바랍니다.'
+    },
+    'couple': {
+      img: './assets/hanbok-couple.png', w: 640, h: 416,
+      label: '커플 세배', group: 'hanbok',
+      alt: '한복 입은 남녀 아기 양이 나란히 세배하는 2027 정미년 커플',
+      msg: '두 사람 나란히 세배하듯, 사랑과 행복이 두 배로 커지는 한 해 보내세요.'
+    },
+    'sebae': {
+      img: './assets/sebae.png', w: 599, h: 640,
+      label: '세배', group: 'basic',
+      alt: '한복 입고 세배하는 2027 정미년 아기 양',
+      msg: '2027년 정미년, 따뜻한 웃음과 좋은 일들이 가득한 한 해 되세요.'
+    },
+    'bokjumeoni': {
+      img: './assets/bokjumeoni.png', w: 488, h: 640,
+      label: '복주머니', group: 'basic',
+      alt: '복주머니를 안은 2027 정미년 아기 양',
+      msg: '복주머니처럼 크고 작은 복이 차곡차곡 쌓이는 한 해 보내세요.'
+    },
+    'tteokguk': {
+      img: './assets/tteokguk.png', w: 519, h: 640,
+      label: '떡국', group: 'basic',
+      alt: '떡국을 먹는 2027 정미년 아기 양',
+      msg: '따뜻한 떡국처럼 든든하고 건강한 새해, 늘 평안하시길 바랍니다.'
+    },
+    'gold-coin': {
+      img: './assets/gold-coin.png', w: 501, h: 640,
+      label: '금화', group: 'basic',
+      alt: '반짝이는 금화를 든 2027 정미년 아기 양',
+      msg: '붉은 양의 해, 하시는 일마다 반짝이는 결실과 행운이 함께하세요.'
+    }
+  };
+  var POSE_ORDER = ['girl-saekdong', 'girl-dangui', 'girl-jokduri', 'boy-bokgeon', 'boy-gat', 'boy-kkachi', 'king', 'couple', 'sebae', 'bokjumeoni', 'tteokguk', 'gold-coin'];
+  var PRESETS = [
+    { tag: '새해', msg: POSES['sebae'].msg },
+    { tag: '가족', msg: '오래오래 건강하시고 웃음 가득한 새해 보내세요. 새해 복 많이 받으세요!' },
+    { tag: '한복', msg: '한복 입고 세배하듯, 온 가족 웃음꽃 피는 설 명절 보내세요.' },
+    { tag: '복주머니', msg: POSES['bokjumeoni'].msg },
+    { tag: '떡국', msg: POSES['tteokguk'].msg },
+    { tag: '금화', msg: POSES['gold-coin'].msg }
+  ];
+  var SAMPLE_NAME = '구름나루';
+
+  /* ---------------- elements ---------------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var cardEl = $('card');
+  var relayBadge = $('relayBadge');
+  var toLine = $('toLine');
+  var toName = $('toName');
+  var toSuffix = $('toSuffix');
+  var sheepImg = $('sheepImg');
+  var sheepStage = sheepImg.parentNode;
+  var msgText = $('msgText');
+  var fromName = $('fromName');
+  var signName = $('signName');
+  var previewNote = $('previewNote');
+  var ctaBtn = $('ctaBtn');
+  var editor = $('editor');
+  var editorTitle = $('editorTitle');
+  var editorContext = $('editorContext');
+  var resetBtn = $('resetBtn');
+  var nameInput = $('nameInput');
+  var nameError = $('nameError');
+  var toInput = $('toInput');
+  var msgInput = $('msgInput');
+  var msgCount = $('msgCount');
+  var shareBtn = $('shareBtn');
+  var copyBtn = $('copyBtn');
+  var saveBtn = $('saveBtn');
+  var linkOut = $('linkOut');
+  var toastEl = $('toast');
+  var poseBtns = Array.prototype.slice.call(document.querySelectorAll('.pose-opt'));
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.preset'));
+  presetBtns.forEach(function(btn){
+    var idx = parseInt(btn.getAttribute('data-preset'), 10);
+    var txt = btn.querySelector('.txt');
+    if (PRESETS[idx] && txt) txt.textContent = PRESETS[idx].msg;
+  });
+
+  /* ---------------- helpers ---------------- */
+  function clean(str, max){
+    if (typeof str !== 'string') return '';
+    var s = str
+      .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200D\uFEFF]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (s.length > max) s = s.slice(0, max).trim();
+    return s;
+  }
+  function clampStep(n){
+    if (!isFinite(n)) return 1;
+    n = Math.floor(n);
+    if (n < 1) return 1;
+    if (n > 999) return 999;
+    return n;
+  }
+  function isPresetMsg(m){
+    for (var i = 0; i < POSE_ORDER.length; i++){
+      if (POSES[POSE_ORDER[i]].msg === m) return true;
+    }
+    for (var j = 0; j < PRESETS.length; j++){
+      if (PRESETS[j].msg === m) return true;
+    }
+    return false;
+  }
+  function toSuffixFor(name){
+    if (/님$/.test(name)) return '께';
+    if (/께$/.test(name)) return '';
+    return '님께';
+  }
+  function baseUrl(){
+    return location.href.split('#')[0].split('?')[0];
+  }
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------------- state ---------------- */
+  var params = new URLSearchParams(location.search);
+  var parsedFrom = clean(params.get('from'), 20);
+  var parsedTo = clean(params.get('to'), 20);
+  var parsedPose = POSES[params.get('pose')] ? params.get('pose') : 'sebae';
+  var parsedMsgRaw = clean(params.get('msg'), 140);
+  var parsedStep = params.has('step') ? clampStep(parseInt(params.get('step'), 10)) : 1;
+  var parsedMsg = parsedMsgRaw || POSES[parsedPose].msg;
+
+  var originalView = {
+    from: parsedFrom,
+    to: parsedTo,
+    pose: parsedPose,
+    msg: parsedMsg,
+    step: parsedStep,
+    sample: !parsedFrom
+  };
+  var isReceived = !!parsedFrom;
+  var editorOpen = !isReceived;
+  var ed = {
+    pose: parsedPose,
+    msgTouched: parsedMsg !== POSES[parsedPose].msg
+  };
+
+  function generatedStep(){
+    if (!isReceived) return 1;
+    return clampStep(parsedStep + 1);
+  }
+
+  /* ---------------- render ---------------- */
+  var lastImgSrc = sheepImg.getAttribute('src');
+  function renderCard(view){
+    // pose image
+    var pose = POSES[view.pose] ? view.pose : 'sebae';
+    var p = POSES[pose];
+    if (lastImgSrc !== p.img){
+      sheepImg.src = p.img;
+      lastImgSrc = p.img;
+      sheepImg.classList.remove('swap');
+      void sheepImg.offsetWidth;
+      sheepImg.classList.add('swap');
+    }
+    sheepImg.alt = p.alt;
+    sheepImg.setAttribute('width', p.w);
+    sheepImg.setAttribute('height', p.h);
+    sheepStage.classList.toggle('is-wide', pose === 'couple');
+
+    // relay badge
+    if (view.step >= 2){
+      relayBadge.hidden = false;
+      relayBadge.textContent = view.step + '번째 마음으로 이어진 연하장';
+    } else {
+      relayBadge.hidden = true;
+      relayBadge.textContent = '';
+    }
+
+    // recipient
+    if (view.to){
+      toLine.classList.remove('is-placeholder');
+      toName.textContent = view.to;
+      toSuffix.textContent = toSuffixFor(view.to);
+    } else {
+      toLine.classList.add('is-placeholder');
+      toName.textContent = '받는 분';
+      toSuffix.textContent = '께';
+    }
+
+    // message
+    msgText.textContent = view.msg;
+
+    // sender
+    if (view.from){
+      signName.classList.remove('is-placeholder');
+      fromName.textContent = view.from;
+    } else if (view.sample){
+      signName.classList.remove('is-placeholder');
+      fromName.textContent = SAMPLE_NAME;
+    } else {
+      signName.classList.add('is-placeholder');
+      fromName.textContent = '보내는 분';
+    }
+
+    // preview note
+    if (view.sample){
+      previewNote.hidden = false;
+      previewNote.textContent = '지금은 미리보기예요 · 아래에서 내 이름을 넣어 보세요';
+    } else if (view.building && !view.from){
+      previewNote.hidden = false;
+      previewNote.textContent = '보내는 분 이름을 넣으면 연하장이 완성돼요';
+    } else {
+      previewNote.hidden = true;
+    }
+
+    // tab title
+    var titleFrom = view.from || (view.sample ? SAMPLE_NAME : '');
+    var titleTo = view.to ? view.to + '님께 · ' : '';
+    document.title = titleFrom
+      ? titleTo + titleFrom + ' 올림 · 2027 정미년 새해 연하장'
+      : '2027 정미년 새해 연하장 · 새해 복 많이 받으세요';
+  }
+
+  function buildShareUrl(){
+    var p = new URLSearchParams();
+    p.set('from', ed.from);
+    if (ed.to) p.set('to', ed.to);
+    p.set('pose', ed.pose);
+    p.set('msg', ed.msg);
+    p.set('step', String(generatedStep()));
+    return baseUrl() + '?' + p.toString();
+  }
+
+  function currentEditorValues(){
+    ed.from = clean(nameInput.value, 20);
+    ed.to = clean(toInput.value, 20);
+    ed.msg = clean(msgInput.value, 140) || POSES[ed.pose].msg;
+  }
+
+  function renderAll(){
+    if (!editorOpen){
+      renderCard(originalView);
+      return;
+    }
+    currentEditorValues();
+    renderCard({
+      from: ed.from,
+      to: ed.to,
+      pose: ed.pose,
+      msg: ed.msg,
+      step: generatedStep(),
+      sample: !isReceived && !ed.from,
+      building: true
+    });
+
+    // link preview
+    linkOut.value = ed.from ? buildShareUrl() : '';
+    linkOut.placeholder = '보내는 분 이름을 입력하면 전달할 링크가 여기에 나타나요.';
+
+    // counter
+    var rawLen = msgInput.value.length;
+    msgCount.textContent = rawLen + '/140';
+
+    // pose buttons
+    poseBtns.forEach(function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-pose') === ed.pose ? 'true' : 'false');
+    });
+
+    // preset buttons
+    presetBtns.forEach(function(btn){
+      var idx = parseInt(btn.getAttribute('data-preset'), 10);
+      var active = PRESETS[idx] && PRESETS[idx].msg === ed.msg;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    // CTA state
+    if (isReceived && editorOpen){
+      ctaBtn.textContent = '⬇️ 입력창으로 가기';
+    } else {
+      ctaBtn.textContent = isReceived ? '💌 내 이름으로 다른 분께 전달하기' : '✍️ 내 이름으로 연하장 만들기';
+    }
+    ctaBtn.hidden = false;
+  }
+
+  /* ---------------- editor open / close ---------------- */
+  function resetEditorFields(){
+    nameInput.value = '';
+    toInput.value = '';
+    ed.pose = originalView.pose;
+    ed.msgTouched = originalView.msg !== POSES[originalView.pose].msg;
+    msgInput.value = originalView.msg;
+    hideNameError();
+  }
+
+  function openEditor(){
+    editorOpen = true;
+    resetEditorFields();
+    editor.hidden = false;
+    editorTitle.textContent = isReceived ? '내 이름으로 전달하기' : '내 연하장 만들기';
+    if (isReceived){
+      editorContext.textContent = parsedFrom + '님이 보낸 연하장이에요. 내 이름을 넣어 다른 분께 이어 보내 보세요.';
+    } else {
+      editorContext.textContent = '이름과 받는 분을 넣으면 위 연하장이 바로 바뀌어요.';
+    }
+    ctaBtn.textContent = '⬇️ 입력창으로 가기';
+    renderAll();
+  }
+
+  function closeEditorToOriginal(scrollTop){
+    editorOpen = false;
+    editor.hidden = true;
+    hideNameError();
+    renderAll();
+    if (editorOpen === false && !isReceived){
+      // back to sample preview state
+    }
+    if (scrollTop !== false){
+      try { cardEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { cardEl.scrollIntoView(); }
+    }
+  }
+
+  function showNameError(message){
+    nameError.textContent = '⚠ ' + message;
+    nameError.hidden = false;
+    nameInput.setAttribute('aria-invalid', 'true');
+    nameInput.classList.remove('shake');
+    void nameInput.offsetWidth;
+    nameInput.classList.add('shake');
+  }
+  function hideNameError(){
+    nameError.hidden = true;
+    nameError.textContent = '';
+    nameInput.removeAttribute('aria-invalid');
+  }
+
+  function focusNameField(){
+    try { nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { nameInput.scrollIntoView(); }
+    try { nameInput.focus({ preventScroll: true }); } catch (e) { nameInput.focus(); }
+  }
+
+  function validateAndBuildUrl(){
+    var name = clean(nameInput.value, 20);
+    if (!name){
+      showNameError('보내는 분 이름을 먼저 적어 주세요.');
+      focusNameField();
+      return null;
+    }
+    hideNameError();
+    currentEditorValues();
+    linkOut.value = buildShareUrl();
+    return buildShareUrl();
+  }
+
+  /* ---------------- events ---------------- */
+  ctaBtn.addEventListener('click', function(){
+    if (!editorOpen){
+      openEditor();
+      setTimeout(focusNameField, 60);
+    } else {
+      focusNameField();
+    }
+  });
+
+  resetBtn.addEventListener('click', function(){
+    closeEditorToOriginal(true);
+    toast(isReceived ? '원본 연하장으로 돌아왔어요.' : '미리보기 화면으로 돌아왔어요.');
+  });
+
+  nameInput.addEventListener('input', function(){
+    if (!nameError.hidden && clean(nameInput.value, 20)) hideNameError();
+    renderAll();
+  });
+  toInput.addEventListener('input', function(){ renderAll(); });
+  msgInput.addEventListener('input', function(){
+    ed.msgTouched = true;
+    renderAll();
+  });
+
+  poseBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pose = btn.getAttribute('data-pose');
+      if (!POSES[pose]) return;
+      var prevDefault = POSES[ed.pose].msg;
+      var wasDefault = !ed.msgTouched || isPresetMsg(ed.msg) || msgInput.value.trim() === prevDefault;
+      ed.pose = pose;
+      if (wasDefault){
+        msgInput.value = POSES[pose].msg;
+        ed.msgTouched = false;
+      }
+      renderAll();
+    });
+  });
+
+  presetBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = parseInt(btn.getAttribute('data-preset'), 10);
+      if (!PRESETS[idx]) return;
+      msgInput.value = PRESETS[idx].msg;
+      ed.msgTouched = true;
+      renderAll();
+    });
+  });
+
+  function copyFallback(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return copyFallback(text); });
+    }
+    return Promise.resolve(copyFallback(text));
+  }
+
+  shareBtn.addEventListener('click', function(){
+    var url = validateAndBuildUrl();
+    if (!url) return;
+    var shareTitle = (ed.to ? ed.to + '님께 · ' : '') + '2027 정미년 새해 연하장';
+    var shareText = ed.from + '님이 보낸 2027 정미년 연하장이에요. 새해 복 많이 받으세요!';
+    if (navigator.share){
+      navigator.share({ title: shareTitle, text: shareText, url: url }).then(function(){
+        toast('연하장 링크를 공유했어요! 🐑');
+      }, function(err){
+        if (err && err.name === 'AbortError') return;
+        copyText(url).then(function(ok){
+          toast(ok ? '링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.' : '아래 링크를 길게 눌러 복사해 주세요.');
+        });
+      });
+    } else {
+      copyText(url).then(function(ok){
+        toast(ok ? '링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.' : '아래 링크를 길게 눌러 복사해 주세요.');
+      });
+    }
+  });
+
+  copyBtn.addEventListener('click', function(){
+    var url = validateAndBuildUrl();
+    if (!url) return;
+    copyText(url).then(function(ok){
+      if (ok){
+        try { linkOut.focus(); linkOut.select(); } catch (e) {}
+        toast('링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.');
+      } else {
+        try { linkOut.focus(); linkOut.select(); } catch (e) {}
+        toast('아래 링크를 길게 눌러 복사해 주세요.');
+      }
+    });
+  });
+
+  /* ---------------- canvas PNG export ---------------- */
+  var SERIF_CANVAS = '"Gowun Batang","Noto Serif KR","Noto Serif CJK KR","Batang",serif';
+  var SANS_CANVAS = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+
+  function roundRectPath(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawPlum(ctx, cx, cy, r, petal, center){
+    for (var i = 0; i < 5; i++){
+      var a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+      var px = cx + Math.cos(a) * r * 0.55;
+      var py = cy + Math.sin(a) * r * 0.55;
+      ctx.beginPath();
+      ctx.ellipse(px, py, r * 0.44, r * 0.3, a, 0, Math.PI * 2);
+      ctx.fillStyle = petal;
+      ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.2, 0, Math.PI * 2); ctx.fillStyle = center; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.08, 0, Math.PI * 2); ctx.fillStyle = '#F4D58A'; ctx.fill();
+  }
+
+  function wrapLines(ctx, text, maxWidth){
+    // Word-aware wrap for Korean: overflow → break at the last space when sensible,
+    // otherwise break between characters.
+    var lines = [];
+    var rest = text;
+    while (rest.length){
+      if (ctx.measureText(rest).width <= maxWidth){
+        lines.push(rest);
+        break;
+      }
+      var lo = 1, hi = rest.length;
+      while (lo < hi){
+        var mid = Math.ceil((lo + hi) / 2);
+        if (ctx.measureText(rest.slice(0, mid)).width <= maxWidth) lo = mid; else hi = mid - 1;
+      }
+      var cut = lo;
+      var head = rest.slice(0, cut);
+      var sp = head.lastIndexOf(' ');
+      if (sp >= Math.floor(cut * 0.45)){
+        lines.push(head.slice(0, sp));
+        rest = rest.slice(sp + 1);
+      } else {
+        lines.push(head);
+        rest = rest.slice(cut);
+      }
+      rest = rest.replace(/^\s+/, '');
+    }
+    return lines;
+  }
+
+  function loadImage(src){
+    return new Promise(function(resolve, reject){
+      var img = new Image();
+      img.onload = function(){
+        if (img.decode){ img.decode().then(function(){ resolve(img); }, function(){ resolve(img); }); }
+        else resolve(img);
+      };
+      img.onerror = function(){ reject(new Error('image load failed: ' + src)); };
+      img.src = src;
+    });
+  }
+
+  function drawCard(canvas, data, sheepImage){
+    var W = 1080, H = 1350;
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
+    // 1. warm hanji background
+    var bg = ctx.createRadialGradient(W * 0.5, H * 0.34, 40, W * 0.5, H * 0.5, W * 0.82);
+    bg.addColorStop(0, '#FFFCF5');
+    bg.addColorStop(0.5, '#F9F0DF');
+    bg.addColorStop(1, '#EFE0C6');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // subtle paper grain + fibers (deterministic)
+    var seed = 20271231;
+    function rnd(){ seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+    for (var i = 0; i < 900; i++){
+      var gx = rnd() * W, gy = rnd() * H, gr = rnd() * 1.6 + 0.4;
+      ctx.fillStyle = 'rgba(150,110,70,' + (0.015 + rnd() * 0.05).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.lineWidth = 1.2;
+    for (var j = 0; j < 110; j++){
+      var fx = rnd() * W, fy = rnd() * H, fl = 20 + rnd() * 70, fa = (rnd() - 0.5) * 0.5;
+      ctx.strokeStyle = 'rgba(175,140,95,' + (0.05 + rnd() * 0.06).toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(fx, fy);
+      ctx.lineTo(fx + Math.cos(fa) * fl, fy + Math.sin(fa) * fl);
+      ctx.stroke();
+    }
+
+    // 2. double borders
+    ctx.strokeStyle = '#B8342A'; ctx.lineWidth = 12; ctx.strokeRect(44, 44, W - 88, H - 88);
+    ctx.strokeStyle = '#C8963E'; ctx.lineWidth = 4; ctx.strokeRect(74, 74, W - 148, H - 148);
+    ctx.strokeStyle = 'rgba(184,52,42,0.5)'; ctx.lineWidth = 2; ctx.strokeRect(90, 90, W - 180, H - 180);
+
+    // corner plum blossoms
+    drawPlum(ctx, 114, 114, 34, '#DDAE55', '#B8342A');
+    drawPlum(ctx, W - 114, 114, 34, '#DDAE55', '#B8342A');
+    drawPlum(ctx, 114, H - 114, 30, '#DDAE55', '#B8342A');
+    drawPlum(ctx, W - 114, H - 114, 30, '#DDAE55', '#B8342A');
+
+    // 3. red seal badge
+    var badgeText = '2027 丁未年 · 붉은 양의 해';
+    ctx.font = '700 37px ' + SERIF_CANVAS;
+    var bw = ctx.measureText(badgeText).width + 92;
+    var bh = 66, by = 108;
+    roundRectPath(ctx, (W - bw) / 2, by, bw, bh, bh / 2);
+    var bg2 = ctx.createLinearGradient(0, by, 0, by + bh);
+    bg2.addColorStop(0, '#C64235');
+    bg2.addColorStop(1, '#A62C23');
+    ctx.fillStyle = bg2;
+    ctx.fill();
+    ctx.fillStyle = '#FFF6E6';
+    ctx.fillText(badgeText, W / 2, by + bh / 2 + 2);
+    var yAfter = by + bh;
+
+    // 4. relay step pill
+    if (data.step >= 2){
+      var st = data.step + '번째 마음으로 이어진 연하장';
+      ctx.font = '700 29px ' + SERIF_CANVAS;
+      var sw = ctx.measureText(st).width + 56;
+      var sy = yAfter + 14, sh = 50;
+      roundRectPath(ctx, (W - sw) / 2, sy, sw, sh, sh / 2);
+      ctx.fillStyle = 'rgba(200,150,62,0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(200,150,62,0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.fillStyle = '#8A6322';
+      ctx.fillText(st, W / 2, sy + sh / 2 + 2);
+      yAfter = sy + sh;
+    }
+
+    // 5. recipient line
+    var toY = yAfter + 66;
+    var toText, toColor;
+    if (data.to){
+      toText = data.to + toSuffixFor(data.to);
+      toColor = '#3A261E';
+    } else {
+      toText = '소중한 분께';
+      toColor = '#B5A08F';
+    }
+    ctx.font = '700 66px ' + SERIF_CANVAS;
+    var toFs = 66;
+    while (ctx.measureText(toText).width > 840 && toFs > 34){
+      toFs -= 4;
+      ctx.font = '700 ' + toFs + 'px ' + SERIF_CANVAS;
+    }
+    ctx.fillStyle = toColor;
+    ctx.fillText(toText, W / 2, toY);
+
+    // 6. sheep
+    var sheepBottom = 792;
+    var sheepH = data.step >= 2 ? 440 : 466;
+    if (sheepImage){
+      var boxW = 560;
+      var scale = Math.min(boxW / sheepImage.naturalWidth, sheepH / sheepImage.naturalHeight);
+      var dw = sheepImage.naturalWidth * scale;
+      var dh = sheepImage.naturalHeight * scale;
+      // soft ground shadow
+      var sg = ctx.createRadialGradient(W / 2, sheepBottom - 6, 10, W / 2, sheepBottom - 6, dw * 0.42);
+      sg.addColorStop(0, 'rgba(120,70,40,0.24)');
+      sg.addColorStop(1, 'rgba(120,70,40,0)');
+      ctx.save();
+      ctx.translate(W / 2, sheepBottom - 6);
+      ctx.scale(1, 0.16);
+      ctx.beginPath(); ctx.arc(0, 0, dw * 0.42, 0, Math.PI * 2);
+      ctx.fillStyle = sg; ctx.fill();
+      ctx.restore();
+      ctx.drawImage(sheepImage, Math.round((W - dw) / 2), Math.round(sheepBottom - dh), Math.round(dw), Math.round(dh));
+    }
+
+    // 7. greeting title
+    ctx.font = '700 74px ' + SERIF_CANVAS;
+    ctx.fillStyle = '#3A261E';
+    ctx.fillText('새해 복 많이 받으세요', W / 2, 862);
+
+    // 8. message (auto-fit)
+    var msgTextStr = data.msg;
+    var msgTop = 906, msgMaxH = 196, msgMaxW = 820;
+    var fs = 36, lh = Math.round(fs * 1.55), lines = [];
+    for (; fs >= 22; fs -= 2){
+      lh = Math.round(fs * 1.55);
+      ctx.font = '400 ' + fs + 'px ' + SERIF_CANVAS;
+      lines = wrapLines(ctx, msgTextStr, msgMaxW);
+      if (lines.length * lh <= msgMaxH) break;
+    }
+    ctx.fillStyle = '#6E5548';
+    var totalH = lines.length * lh;
+    var startY = msgTop + (msgMaxH - totalH) / 2 + lh / 2;
+    for (var li = 0; li < lines.length; li++){
+      ctx.fillText(lines[li], W / 2, startY + li * lh);
+    }
+
+    // 9. red seal stamp + sender name
+    var nameStr = (data.from || SAMPLE_NAME);
+    var suf = ' 올림';
+    ctx.font = '700 56px ' + SERIF_CANVAS;
+    var nw = ctx.measureText(nameStr).width;
+    var sfw = (function(){
+      ctx.font = '400 38px ' + SERIF_CANVAS;
+      return ctx.measureText(suf).width;
+    })();
+    var sealSize = 92, gap = 22;
+    var groupW = sealSize + gap + nw + sfw;
+    var gx = (W - groupW) / 2;
+    var signCy = 1158;
+    // stamp
+    ctx.save();
+    ctx.translate(gx + sealSize / 2, signCy);
+    ctx.rotate(-4 * Math.PI / 180);
+    roundRectPath(ctx, -sealSize / 2, -sealSize / 2, sealSize, sealSize, 10);
+    var sg2 = ctx.createLinearGradient(0, -sealSize / 2, 0, sealSize / 2);
+    sg2.addColorStop(0, '#C64235'); sg2.addColorStop(1, '#A52A21');
+    ctx.fillStyle = sg2; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,238,214,0.55)'; ctx.lineWidth = 2.5;
+    roundRectPath(ctx, -sealSize / 2 + 7, -sealSize / 2 + 7, sealSize - 14, sealSize - 14, 6);
+    ctx.stroke();
+    ctx.fillStyle = '#FFF4E2';
+    ctx.font = '700 54px ' + SERIF_CANVAS;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('福', 0, 2);
+    ctx.restore();
+    // name
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.font = '700 56px ' + SERIF_CANVAS;
+    ctx.fillStyle = '#3A261E';
+    ctx.fillText(nameStr, gx + sealSize + gap, signCy + 2);
+    ctx.font = '400 38px ' + SERIF_CANVAS;
+    ctx.fillStyle = '#6E5548';
+    ctx.fillText(suf, gx + sealSize + gap + nw, signCy + 8);
+
+    // 10. footer
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '400 22px ' + SERIF_CANVAS;
+    ctx.fillStyle = '#B08A52';
+    var foot = data.step >= 2 ? (data.step + '번째 이어진 정미년 연하장') : '2027 정미년 연하장';
+    ctx.fillText(foot, W / 2, 1236);
+  }
+
+  function downloadBlob(blob, filename){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 4000);
+  }
+
+  saveBtn.addEventListener('click', function(){
+    var url = validateAndBuildUrl();
+    if (!url) return;
+    var poseKey = ed.pose;
+    var data = {
+      from: ed.from,
+      to: ed.to,
+      pose: poseKey,
+      msg: ed.msg,
+      step: generatedStep()
+    };
+    var originalLabel = saveBtn.textContent;
+    saveBtn.disabled = true;
+    saveBtn.textContent = '🎨 카드 그리는 중…';
+
+    var fontPromise = Promise.resolve();
+    try {
+      if (document.fonts && document.fonts.load){
+        fontPromise = Promise.all([
+          document.fonts.load('700 74px "Gowun Batang"', '새해 복 많이 받으세요'),
+          document.fonts.load('400 36px "Gowun Batang"', data.msg + ' 님께 올림'),
+          document.fonts.load('700 56px "Gowun Batang"', data.from + data.to + '丁未年')
+        ]).catch(function(){}).then(function(){
+          return document.fonts.ready;
+        }).catch(function(){});
+      } else if (document.fonts && document.fonts.ready){
+        fontPromise = document.fonts.ready.catch(function(){});
+      }
+    } catch (e) {}
+
+    Promise.all([fontPromise, loadImage(POSES[poseKey].img)]).then(function(res){
+      var img = res[1];
+      var canvas = document.createElement('canvas');
+      drawCard(canvas, data, img);
+      return new Promise(function(resolve, reject){
+        try {
+          canvas.toBlob(function(blob){
+            if (blob) resolve(blob); else reject(new Error('toBlob failed'));
+          }, 'image/png');
+        } catch (err) { reject(err); }
+      });
+    }).then(function(blob){
+      var safeTo = (data.to || '').replace(/[\\/:*?"<>|]/g, '').trim();
+      var safeFrom = (data.from || '').replace(/[\\/:*?"<>|]/g, '').trim();
+      var fname = '2027-정미년-연하장' + (safeTo ? '-' + safeTo : '') + '-' + safeFrom + '.png';
+      downloadBlob(blob, fname);
+      toast('카드 이미지를 저장했어요! 🖼️');
+    }).catch(function(err){
+      if (window.console && console.warn) console.warn('card export failed', err);
+      toast('이미지를 저장하지 못했어요. 다시 한번 눌러 주세요.');
+    }).then(function(){
+      saveBtn.disabled = false;
+      saveBtn.textContent = originalLabel;
+    });
+  });
+
+  /* ---------------- init ---------------- */
+  if (editorOpen){
+    editor.hidden = false;
+    editorTitle.textContent = '내 연하장 만들기';
+    editorContext.textContent = '이름과 받는 분을 넣으면 위 연하장이 바로 바뀌어요.';
+    nameInput.value = '';
+    toInput.value = '';
+    msgInput.value = originalView.msg;
+    ed.pose = originalView.pose;
+    ed.msgTouched = originalView.msg !== POSES[originalView.pose].msg;
+  } else {
+    editor.hidden = true;
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>
