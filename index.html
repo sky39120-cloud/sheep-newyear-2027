@@ -663,7 +663,7 @@ img{max-width:100%}
 
     <div class="share-group">
       <button class="btn btn-primary" id="shareBtn" type="button">🔗 내 이름으로 링크 공유하기</button>
-      <button class="btn btn-secondary" id="copyBtn" type="button">📋 링크 복사하기</button>
+      <button class="btn btn-secondary" id="copyBtn" type="button">📋 인사글 + 링크 복사하기</button>
       <button class="btn btn-gold" id="saveBtn" type="button">🖼️ 카드로 이미지 저장 (PNG)</button>
     </div>
 
@@ -847,6 +847,20 @@ img{max-width:100%}
   function stripLovePrefix(s){
     if (!hasLovePrefix(s)) return s;
     return s.slice(LOVE_WORD.length).trim();
+  }
+  // Warm two-line greeting (no URL) shared by the copy message and the native share text.
+  function shareGreetingLines(){
+    var head;
+    if (ed.to && ed.to !== LOVE_WORD){
+      head = ed.to + toSuffixFor(ed.to) + ' 🐑';
+    } else {
+      head = '새해 복 많이 받으세요! 🐑';
+    }
+    return head + '\n' + (ed.from || '') + '님이 보낸 2027 정미년 새해 연하장이에요.';
+  }
+  // Full copy text for the copy button and the share-fallback path: greeting + short link.
+  function buildShareMessage(url){
+    return shareGreetingLines() + '\n아래 링크를 눌러 열어 보세요!\n\n' + url;
   }
   function hasPose(k){
     return typeof k === 'string' && Object.prototype.hasOwnProperty.call(POSES, k);
@@ -1305,9 +1319,9 @@ img{max-width:100%}
     } catch (e) {}
   }
 
-  var NOTICE_KAKAO = '짧은 링크를 복사했어요! 카카오톡 안에서는 공유창이 자동으로 안 열릴 수 있어요. 대화방 입력칸을 길게 눌러 붙여넣기 하시거나, 오른쪽 아래 ⋮ → 다른 브라우저로 열기(Chrome)로 여시면 공유창이 바로 열려요.';
-  var NOTICE_NO_SHARE = '지금 열린 화면에서는 카톡 공유창이 바로 열리지 않아 짧은 주소를 복사했어요! 카톡 대화방 입력칸에 붙여넣기 하시면 바로 보내실 수 있어요. (크롬 등 기본 브라우저에서 열면 공유창이 바로 열려요!)';
-  var NOTICE_REJECTED = '공유창을 열지 못해 짧은 링크를 복사했어요! 카카오톡 대화방에 붙여넣기 하시면 바로 전달돼요.';
+  var NOTICE_KAKAO = '인사글과 짧은 링크를 복사했어요! 카카오톡 안에서는 공유창이 자동으로 안 열릴 수 있어요. 대화방 입력칸을 길게 눌러 붙여넣기 하시거나, 오른쪽 아래 ⋮ → 다른 브라우저로 열기(Chrome)로 여시면 공유창이 바로 열려요.';
+  var NOTICE_NO_SHARE = '지금 열린 화면에서는 카톡 공유창이 바로 열리지 않아 인사글과 짧은 링크를 복사했어요! 카톡 대화방 입력칸에 붙여넣기 하시면 바로 보내실 수 있어요. (크롬 등 기본 브라우저에서 열면 공유창이 바로 열려요!)';
+  var NOTICE_REJECTED = '공유창을 열지 못해 인사글과 짧은 링크를 복사했어요! 카카오톡 대화방에 붙여넣기 하시면 바로 전달돼요.';
 
   function isKakaoTalk(){
     try { return /KAKAOTALK/i.test(navigator.userAgent || ''); } catch (e) { return false; }
@@ -1344,12 +1358,13 @@ img{max-width:100%}
     } else if (reason === 'rejected'){
       showShareNotice(isKakaoTalk() ? NOTICE_KAKAO : NOTICE_REJECTED, errName || 'rejected');
     }
+    var message = buildShareMessage(url);
     var done = function(ok){
       selectLinkOut();
-      toast(ok ? '링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.' : '아래 링크를 길게 눌러 복사해 주세요.');
+      toast(ok ? '인사글과 링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.' : '아래 링크를 길게 눌러 복사해 주세요.');
     };
     try {
-      copyText(url).then(done, function(){ done(false); });
+      copyText(message).then(done, function(){ done(false); });
     } catch (e) {
       done(false);
     }
@@ -1399,7 +1414,7 @@ img{max-width:100%}
       var url = validateAndBuildUrl();
       if (!url) return;
       var shareTitle = (ed.to && ed.to !== LOVE_WORD ? ed.to + toSuffixFor(ed.to) + ' · ' : '') + '2027 정미년 새해 연하장';
-      var shareText = ed.from + '님이 보낸 2027 정미년 연하장이에요. 새해 복 많이 받으세요!';
+      var shareText = shareGreetingLines();
       doShare(url, shareTitle, shareText);
     } catch (e) {
       if (window.console && console.warn) console.warn('share handler', e);
