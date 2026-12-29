@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>2027 정미년 새해 연하장 · 새해 복 많이 받으세요</title>
 <meta name="description" content="2027 정미년(붉은 양의 해) 아기 양 연하장. 보내는 사람 이름을 넣어 소중한 분께 전하고, 받은 분이 내 이름을 얹어 다시 이어 보낼 수 있어요.">
 <meta name="theme-color" content="#FAF4E8">
@@ -436,10 +437,26 @@ img{max-width:100%}
 }
 
 .share-group{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.share-notice{
+  display:flex;gap:10px;align-items:flex-start;
+  margin-top:10px;padding:11px 12px;
+  border:1.5px solid rgba(184,52,42,.35);border-radius:12px;
+  background:#FFF6E6;color:#5A3A2A;
+  font-size:12.8px;line-height:1.55;text-align:left;
+}
+.share-notice[hidden]{display:none}
+.share-notice-text{flex:1 1 auto;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.share-notice-close{
+  flex:0 0 auto;margin:-2px -2px 0 0;padding:2px 6px;
+  border:0;border-radius:8px;background:transparent;color:#8A6322;
+  font-size:14px;line-height:1.4;cursor:pointer;
+}
+.share-notice-close:hover{background:rgba(200,150,62,.18)}
 .link-box{margin-top:12px;text-align:left}
 .link-box label{display:block;margin-bottom:5px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
 .link-out{
-  display:block;width:100%;min-height:58px;padding:9px 10px;
+  display:block;width:100%;height:54px;min-height:0;padding:9px 10px;
+  overflow-y:auto;
   border:1px dashed rgba(200,150,62,.65);border-radius:10px;
   background:#F7F0E2;color:#5A4033;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -650,9 +667,14 @@ img{max-width:100%}
       <button class="btn btn-gold" id="saveBtn" type="button">🖼️ 카드로 이미지 저장 (PNG)</button>
     </div>
 
+    <div class="share-notice" id="shareNotice" role="status" aria-live="polite" hidden>
+      <p class="share-notice-text" id="shareNoticeText"></p>
+      <button class="share-notice-close" id="shareNoticeClose" type="button" aria-label="안내 닫기" title="안내 닫기">✕</button>
+    </div>
+
     <div class="link-box">
       <label for="linkOut">공유될 링크</label>
-      <textarea class="link-out" id="linkOut" rows="3" readonly placeholder="보내는 분 이름을 입력하면 전달할 링크가 여기에 나타나요."></textarea>
+      <textarea class="link-out" id="linkOut" rows="2" readonly placeholder="보내는 분 이름을 입력하면 전달할 링크가 여기에 나타나요."></textarea>
       <p class="hint">길게 눌러 직접 복사할 수도 있어요. 받은 분은 자기 이름으로 한 번 더 이어 보낼 수 있어요.</p>
     </div>
   </section>
@@ -780,6 +802,9 @@ img{max-width:100%}
   var copyBtn = $('copyBtn');
   var saveBtn = $('saveBtn');
   var linkOut = $('linkOut');
+  var shareNotice = $('shareNotice');
+  var shareNoticeText = $('shareNoticeText');
+  var shareNoticeClose = $('shareNoticeClose');
   var toastEl = $('toast');
   var poseBtns = Array.prototype.slice.call(document.querySelectorAll('.pose-opt'));
   var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.preset'));
@@ -823,8 +848,68 @@ img{max-width:100%}
     if (!hasLovePrefix(s)) return s;
     return s.slice(LOVE_WORD.length).trim();
   }
+  function hasPose(k){
+    return typeof k === 'string' && Object.prototype.hasOwnProperty.call(POSES, k);
+  }
+  var FALLBACK_BASE_URL = 'https://sky39120-cloud.github.io/sheep-newyear-2027/';
   function baseUrl(){
-    return location.href.split('#')[0].split('?')[0];
+    try {
+      var proto = location.protocol;
+      if (proto === 'https:' || proto === 'http:'){
+        var base = location.origin + location.pathname;
+        if (base && /^https?:\/\//.test(base)) return base;
+      }
+    } catch (e) {}
+    return FALLBACK_BASE_URL;
+  }
+  // Messengers sometimes cut %-escapes in half (e.g. "%EC"). decodeURIComponent throws on those,
+  // so decode valid byte runs one by one and drop the broken bytes instead of crashing the page.
+  function safeDecode(s){
+    if (typeof s !== 'string' || !s) return '';
+    var t = s.replace(/\+/g, ' ');
+    try { return decodeURIComponent(t); } catch (e) {}
+    var out = '', i = 0, n = t.length;
+    while (i < n){
+      if (t.charAt(i) === '%' && i + 2 < n && /^[0-9a-fA-F]{2}$/.test(t.substr(i + 1, 2))){
+        var hexRun = '';
+        var j = i;
+        while (j + 2 < n && t.charAt(j) === '%' && /^[0-9a-fA-F]{2}$/.test(t.substr(j + 1, 2))){
+          hexRun += t.substr(j, 3);
+          j += 3;
+        }
+        var ok = false;
+        for (var L = hexRun.length; L >= 3; L -= 3){
+          try {
+            out += decodeURIComponent(hexRun.substr(0, L));
+            i += L;
+            ok = true;
+            break;
+          } catch (e2) {}
+        }
+        if (!ok) i += 3;
+      } else {
+        out += t.charAt(i);
+        i += 1;
+      }
+    }
+    return out;
+  }
+  function parseQuery(search){
+    var out = {};
+    var s = (typeof search === 'string') ? search : '';
+    if (s.charAt(0) === '?') s = s.slice(1);
+    if (!s) return out;
+    var parts = s.split('&');
+    for (var i = 0; i < parts.length; i++){
+      var part = parts[i];
+      if (!part) continue;
+      var eq = part.indexOf('=');
+      var k = safeDecode(eq < 0 ? part : part.slice(0, eq));
+      if (!k) continue;
+      if (Object.prototype.hasOwnProperty.call(out, k)) continue;
+      out[k] = eq < 0 ? '' : safeDecode(part.slice(eq + 1));
+    }
+    return out;
   }
   function toast(msg){
     toastEl.textContent = msg;
@@ -834,12 +919,17 @@ img{max-width:100%}
   }
 
   /* ---------------- state ---------------- */
-  var params = new URLSearchParams(location.search);
-  var parsedFrom = clean(params.get('from'), 20);
-  var parsedTo = clean(params.get('to'), 20);
-  var parsedPose = POSES[params.get('pose')] ? params.get('pose') : 'sebae';
-  var parsedMsgRaw = clean(params.get('msg'), 140);
-  var parsedMsg = parsedMsgRaw || POSES[parsedPose].msg;
+  var params = parseQuery(location.search);
+  var parsedFrom = clean(params.from, 20);
+  var parsedTo = clean(params.to, 20);
+  var parsedPose = hasPose(params.pose) ? params.pose : 'sebae';
+  var parsedPMsg = '';
+  if (typeof params.p === 'string' && /^[0-5]$/.test(params.p)){
+    var presetIdx = parseInt(params.p, 10);
+    if (PRESETS[presetIdx]) parsedPMsg = PRESETS[presetIdx].msg;
+  }
+  var parsedMsgRaw = clean(params.msg, 140);
+  var parsedMsg = parsedMsgRaw || parsedPMsg || POSES[parsedPose].msg;
 
   var originalView = {
     from: parsedFrom,
@@ -859,7 +949,7 @@ img{max-width:100%}
   var lastImgSrc = sheepImg.getAttribute('src');
   function renderCard(view){
     // pose image
-    var pose = POSES[view.pose] ? view.pose : 'sebae';
+    var pose = hasPose(view.pose) ? view.pose : 'sebae';
     var p = POSES[pose];
     if (lastImgSrc !== p.img){
       sheepImg.src = p.img;
@@ -931,12 +1021,32 @@ img{max-width:100%}
   }
 
   function buildShareUrl(){
-    var p = new URLSearchParams();
-    p.set('from', ed.from);
-    if (ed.to) p.set('to', ed.to);
-    p.set('pose', ed.pose);
-    p.set('msg', ed.msg);
-    return baseUrl() + '?' + p.toString();
+    // Short, messenger-safe query: encodeURIComponent (space = %20, never '+'),
+    // omit the message when it is the pose's own greeting, use p=0..5 for presets,
+    // and only carry msg= for custom text — never ending in a bare '.', '!', '?'.
+    var pose = hasPose(ed.pose) ? ed.pose : 'sebae';
+    var msg = ed.msg || POSES[pose].msg;
+    var parts = [];
+    if (ed.from) parts.push('from=' + encodeURIComponent(ed.from));
+    if (ed.to) parts.push('to=' + encodeURIComponent(ed.to));
+    parts.push('pose=' + encodeURIComponent(pose));
+    if (msg !== POSES[pose].msg){
+      var pi = -1;
+      for (var i = 0; i < PRESETS.length; i++){
+        if (PRESETS[i].msg === msg){ pi = i; break; }
+      }
+      if (pi >= 0){
+        parts.push('p=' + pi);
+      } else {
+        var encoded = encodeURIComponent(msg);
+        var last = encoded.charAt(encoded.length - 1);
+        if (last === '.') encoded = encoded.slice(0, -1) + '%2E';
+        else if (last === '!') encoded = encoded.slice(0, -1) + '%21';
+        else if (last === '?') encoded = encoded.slice(0, -1) + '%3F';
+        parts.push('msg=' + encoded);
+      }
+    }
+    return baseUrl() + '?' + parts.join('&');
   }
 
   function currentEditorValues(){
@@ -1073,8 +1183,9 @@ img{max-width:100%}
     }
     hideNameError();
     currentEditorValues();
-    linkOut.value = buildShareUrl();
-    return buildShareUrl();
+    var url = buildShareUrl();
+    linkOut.value = url;
+    return url;
   }
 
   /* ---------------- events ---------------- */
@@ -1132,7 +1243,7 @@ img{max-width:100%}
   poseBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
       var pose = btn.getAttribute('data-pose');
-      if (!POSES[pose]) return;
+      if (!hasPose(pose)) return;
       var prevDefault = POSES[ed.pose].msg;
       var wasDefault = !ed.msgTouched || isPresetMsg(ed.msg) || msgInput.value.trim() === prevDefault;
       ed.pose = pose;
@@ -1165,7 +1276,7 @@ img{max-width:100%}
       document.body.appendChild(ta);
       ta.focus();
       ta.select();
-      ta.setSelectionRange(0, text.length);
+      try { ta.setSelectionRange(0, text.length); } catch (e0) {}
       var ok = document.execCommand('copy');
       document.body.removeChild(ta);
       return !!ok;
@@ -1175,45 +1286,138 @@ img{max-width:100%}
   }
 
   function copyText(text){
-    if (navigator.clipboard && window.isSecureContext){
-      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return copyFallback(text); });
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext){
+        var res = navigator.clipboard.writeText(text);
+        return Promise.resolve(res).then(function(){ return true; }, function(){ return copyFallback(text); });
+      }
+    } catch (e) {}
+    var ok = false;
+    try { ok = copyFallback(text); } catch (e2) { ok = false; }
+    return Promise.resolve(!!ok);
+  }
+
+  function selectLinkOut(){
+    try {
+      linkOut.focus();
+      linkOut.select();
+      try { linkOut.setSelectionRange(0, linkOut.value.length); } catch (e0) {}
+    } catch (e) {}
+  }
+
+  var NOTICE_KAKAO = '짧은 링크를 복사했어요! 카카오톡 안에서는 공유창이 자동으로 안 열릴 수 있어요. 대화방 입력칸을 길게 눌러 붙여넣기 하시거나, 오른쪽 아래 ⋮ → 다른 브라우저로 열기(Chrome)로 여시면 공유창이 바로 열려요.';
+  var NOTICE_NO_SHARE = '지금 열린 화면에서는 카톡 공유창이 바로 열리지 않아 짧은 주소를 복사했어요! 카톡 대화방 입력칸에 붙여넣기 하시면 바로 보내실 수 있어요. (크롬 등 기본 브라우저에서 열면 공유창이 바로 열려요!)';
+  var NOTICE_REJECTED = '공유창을 열지 못해 짧은 링크를 복사했어요! 카카오톡 대화방에 붙여넣기 하시면 바로 전달돼요.';
+
+  function isKakaoTalk(){
+    try { return /KAKAOTALK/i.test(navigator.userAgent || ''); } catch (e) { return false; }
+  }
+  function showShareNotice(text, reason){
+    try {
+      shareNoticeText.textContent = text;
+      if (reason) shareNotice.setAttribute('data-reason', String(reason));
+      else shareNotice.removeAttribute('data-reason');
+      shareNotice.hidden = false;
+    } catch (e) {}
+  }
+  function hideShareNotice(){
+    try {
+      shareNotice.hidden = true;
+      shareNotice.removeAttribute('data-reason');
+    } catch (e) {}
+  }
+  shareNoticeClose.addEventListener('click', hideShareNotice);
+
+  function shareDiag(err, data){
+    try {
+      if (!window.console || !console.warn) return;
+      var can = 'n/a';
+      try { if (typeof navigator.canShare === 'function') can = String(navigator.canShare(data)); } catch (e2) { can = 'canShare-threw'; }
+      console.warn('share failed', (err && err.name) || err, 'canShare=' + can, 'kakao=' + isKakaoTalk());
+    } catch (e) {}
+  }
+
+  function fallbackCopyAndToast(url, reason, errName){
+    // reason: 'no-share' (no navigator.share here) | 'rejected' (share call failed) | '' (plain copy button)
+    if (reason === 'no-share'){
+      showShareNotice(isKakaoTalk() ? NOTICE_KAKAO : NOTICE_NO_SHARE, errName || 'no-share');
+    } else if (reason === 'rejected'){
+      showShareNotice(isKakaoTalk() ? NOTICE_KAKAO : NOTICE_REJECTED, errName || 'rejected');
     }
-    return Promise.resolve(copyFallback(text));
+    var done = function(ok){
+      selectLinkOut();
+      toast(ok ? '링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.' : '아래 링크를 길게 눌러 복사해 주세요.');
+    };
+    try {
+      copyText(url).then(done, function(){ done(false); });
+    } catch (e) {
+      done(false);
+    }
+  }
+
+  var lastShareAt = 0;
+
+  function doShare(url, shareTitle, shareText){
+    // NOTE: navigator.share must be called synchronously inside the click handler to keep user activation.
+    var shareData = { title: shareTitle, text: shareText, url: url };
+    if (!navigator.share || typeof navigator.share !== 'function'){
+      fallbackCopyAndToast(url, 'no-share');
+      return;
+    }
+    var now = (new Date()).getTime();
+    if (now - lastShareAt < 700) return; // ignore a rapid double tap without locking the button
+    var promise = null;
+    try {
+      promise = navigator.share(shareData);
+      lastShareAt = now;
+    } catch (e) {
+      // In-app browsers may throw synchronously (InvalidStateError / NotAllowedError / TypeError).
+      shareDiag(e, shareData);
+      fallbackCopyAndToast(url, 'rejected', e && e.name);
+      return;
+    }
+    if (!promise || typeof promise.then !== 'function'){
+      fallbackCopyAndToast(url, 'rejected', 'no-promise');
+      return;
+    }
+    try {
+      promise.then(function(){
+        hideShareNotice();
+        toast('연하장 링크를 공유했어요! 🐑');
+      }, function(err){
+        if (err && err.name === 'AbortError') return; // user closed the share sheet on purpose
+        shareDiag(err, shareData);
+        fallbackCopyAndToast(url, 'rejected', err && err.name);
+      });
+    } catch (e) {
+      fallbackCopyAndToast(url, 'rejected', e && e.name);
+    }
   }
 
   shareBtn.addEventListener('click', function(){
-    var url = validateAndBuildUrl();
-    if (!url) return;
-    var shareTitle = (ed.to && ed.to !== LOVE_WORD ? ed.to + toSuffixFor(ed.to) + ' · ' : '') + '2027 정미년 새해 연하장';
-    var shareText = ed.from + '님이 보낸 2027 정미년 연하장이에요. 새해 복 많이 받으세요!';
-    if (navigator.share){
-      navigator.share({ title: shareTitle, text: shareText, url: url }).then(function(){
-        toast('연하장 링크를 공유했어요! 🐑');
-      }, function(err){
-        if (err && err.name === 'AbortError') return;
-        copyText(url).then(function(ok){
-          toast(ok ? '링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.' : '아래 링크를 길게 눌러 복사해 주세요.');
-        });
-      });
-    } else {
-      copyText(url).then(function(ok){
-        toast(ok ? '링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.' : '아래 링크를 길게 눌러 복사해 주세요.');
-      });
+    try {
+      var url = validateAndBuildUrl();
+      if (!url) return;
+      var shareTitle = (ed.to && ed.to !== LOVE_WORD ? ed.to + toSuffixFor(ed.to) + ' · ' : '') + '2027 정미년 새해 연하장';
+      var shareText = ed.from + '님이 보낸 2027 정미년 연하장이에요. 새해 복 많이 받으세요!';
+      doShare(url, shareTitle, shareText);
+    } catch (e) {
+      if (window.console && console.warn) console.warn('share handler', e);
+      try { if (linkOut && linkOut.value) selectLinkOut(); } catch (e2) {}
+      toast('잠시 문제가 생겼어요. 아래 링크를 길게 눌러 복사해 주세요.');
     }
   });
 
   copyBtn.addEventListener('click', function(){
-    var url = validateAndBuildUrl();
-    if (!url) return;
-    copyText(url).then(function(ok){
-      if (ok){
-        try { linkOut.focus(); linkOut.select(); } catch (e) {}
-        toast('링크를 복사했어요! 카카오톡에 붙여 넣어 보세요.');
-      } else {
-        try { linkOut.focus(); linkOut.select(); } catch (e) {}
-        toast('아래 링크를 길게 눌러 복사해 주세요.');
-      }
-    });
+    try {
+      var url = validateAndBuildUrl();
+      if (!url) return;
+      fallbackCopyAndToast(url, '');
+    } catch (e) {
+      if (window.console && console.warn) console.warn('copy handler', e);
+      try { if (linkOut && linkOut.value) selectLinkOut(); } catch (e2) {}
+      toast('잠시 문제가 생겼어요. 아래 링크를 길게 눌러 복사해 주세요.');
+    }
   });
 
   /* ---------------- canvas PNG export ---------------- */
@@ -1491,9 +1695,16 @@ img{max-width:100%}
   }
 
   saveBtn.addEventListener('click', function(){
-    var url = validateAndBuildUrl();
+    if (saveBtn.disabled) return;
+    var url;
+    try {
+      url = validateAndBuildUrl();
+    } catch (e) {
+      if (window.console && console.warn) console.warn('save validate', e);
+      return;
+    }
     if (!url) return;
-    var poseKey = ed.pose;
+    var poseKey = hasPose(ed.pose) ? ed.pose : 'sebae';
     var data = {
       from: ed.from,
       to: ed.to,
@@ -1503,6 +1714,14 @@ img{max-width:100%}
     var originalLabel = saveBtn.textContent;
     saveBtn.disabled = true;
     saveBtn.textContent = '🎨 카드 그리는 중…';
+    var saveDone = false;
+    function finishSave(){
+      if (saveDone) return;
+      saveDone = true;
+      saveBtn.disabled = false;
+      saveBtn.textContent = originalLabel;
+    }
+    var guardTimer = setTimeout(finishSave, 12000);
 
     var fontPromise = Promise.resolve();
     try {
@@ -1540,9 +1759,25 @@ img{max-width:100%}
       if (window.console && console.warn) console.warn('card export failed', err);
       toast('이미지를 저장하지 못했어요. 다시 한번 눌러 주세요.');
     }).then(function(){
-      saveBtn.disabled = false;
-      saveBtn.textContent = originalLabel;
+      clearTimeout(guardTimer);
+      finishSave();
     });
+  });
+
+  /* ---------------- last-resort guards ---------------- */
+  window.addEventListener('error', function(ev){
+    try {
+      if (!ev || !ev.message) return;
+      if (window.console && console.error) console.error('[sheep-newyear-2027]', ev.message);
+      toast('잠시 문제가 생겼어요. 버튼을 한 번 더 눌러 주세요.');
+    } catch (e) {}
+  });
+  window.addEventListener('unhandledrejection', function(ev){
+    try {
+      if (!ev) return;
+      if (window.console && console.error) console.error('[sheep-newyear-2027] unhandled rejection', ev.reason);
+      toast('잠시 문제가 생겼어요. 버튼을 한 번 더 눌러 주세요.');
+    } catch (e) {}
   });
 
   /* ---------------- init ---------------- */
