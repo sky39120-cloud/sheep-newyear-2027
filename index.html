@@ -516,7 +516,7 @@ img{max-width:100%}
     <div class="card-inner">
       <div class="card-top">
         <span class="seal-badge" id="sealBadge">2027 丁未年 · 붉은 양의 해</span>
-        <span class="relay-badge" id="relayBadge" hidden></span>
+        <span class="relay-badge" id="relayBadge">마음을 담아 전하는 새해 인사</span>
       </div>
 
       <p class="to-line is-placeholder" id="toLine" role="button" tabindex="0" aria-label="받는 분 이름 바꾸기" title="눌러서 받는 분 이름 바꾸기">
@@ -799,13 +799,6 @@ img{max-width:100%}
     if (s.length > max) s = s.slice(0, max).trim();
     return s;
   }
-  function clampStep(n){
-    if (!isFinite(n)) return 1;
-    n = Math.floor(n);
-    if (n < 1) return 1;
-    if (n > 999) return 999;
-    return n;
-  }
   function isPresetMsg(m){
     for (var i = 0; i < POSE_ORDER.length; i++){
       if (POSES[POSE_ORDER[i]].msg === m) return true;
@@ -817,6 +810,7 @@ img{max-width:100%}
   }
   var LOVE_WORD = '사랑하는';
   var LOVE_PREFIX = LOVE_WORD + ' ';
+  var GREETING_BADGE = '마음을 담아 전하는 새해 인사';
   function toSuffixFor(name){
     if (/님$/.test(name)) return '께';
     if (/께$/.test(name)) return '';
@@ -845,7 +839,6 @@ img{max-width:100%}
   var parsedTo = clean(params.get('to'), 20);
   var parsedPose = POSES[params.get('pose')] ? params.get('pose') : 'sebae';
   var parsedMsgRaw = clean(params.get('msg'), 140);
-  var parsedStep = params.has('step') ? clampStep(parseInt(params.get('step'), 10)) : 1;
   var parsedMsg = parsedMsgRaw || POSES[parsedPose].msg;
 
   var originalView = {
@@ -853,7 +846,6 @@ img{max-width:100%}
     to: parsedTo,
     pose: parsedPose,
     msg: parsedMsg,
-    step: parsedStep,
     sample: !parsedFrom
   };
   var isReceived = !!parsedFrom;
@@ -862,11 +854,6 @@ img{max-width:100%}
     pose: parsedPose,
     msgTouched: parsedMsg !== POSES[parsedPose].msg
   };
-
-  function generatedStep(){
-    if (!isReceived) return 1;
-    return clampStep(parsedStep + 1);
-  }
 
   /* ---------------- render ---------------- */
   var lastImgSrc = sheepImg.getAttribute('src');
@@ -886,14 +873,9 @@ img{max-width:100%}
     sheepImg.setAttribute('height', p.h);
     sheepStage.classList.toggle('is-wide', pose === 'couple');
 
-    // relay badge
-    if (view.step >= 2){
-      relayBadge.hidden = false;
-      relayBadge.textContent = view.step + '번째 마음으로 이어진 연하장';
-    } else {
-      relayBadge.hidden = true;
-      relayBadge.textContent = '';
-    }
+    // warm greeting badge (always shown)
+    relayBadge.hidden = false;
+    relayBadge.textContent = GREETING_BADGE;
 
     // recipient
     if (view.to && view.to !== LOVE_WORD){
@@ -954,7 +936,6 @@ img{max-width:100%}
     if (ed.to) p.set('to', ed.to);
     p.set('pose', ed.pose);
     p.set('msg', ed.msg);
-    p.set('step', String(generatedStep()));
     return baseUrl() + '?' + p.toString();
   }
 
@@ -975,7 +956,6 @@ img{max-width:100%}
       to: ed.to,
       pose: ed.pose,
       msg: ed.msg,
-      step: generatedStep(),
       sample: !isReceived && !ed.from,
       building: true
     });
@@ -1368,9 +1348,9 @@ img{max-width:100%}
     ctx.fillText(badgeText, W / 2, by + bh / 2 + 2);
     var yAfter = by + bh;
 
-    // 4. relay step pill
-    if (data.step >= 2){
-      var st = data.step + '번째 마음으로 이어진 연하장';
+    // 4. warm greeting pill (always shown)
+    {
+      var st = GREETING_BADGE;
       ctx.font = '700 29px ' + SERIF_CANVAS;
       var sw = ctx.measureText(st).width + 56;
       var sy = yAfter + 14, sh = 50;
@@ -1409,7 +1389,7 @@ img{max-width:100%}
 
     // 6. sheep
     var sheepBottom = 792;
-    var sheepH = data.step >= 2 ? 440 : 466;
+    var sheepH = 440;
     if (sheepImage){
       var boxW = 560;
       var scale = Math.min(boxW / sheepImage.naturalWidth, sheepH / sheepImage.naturalHeight);
@@ -1490,10 +1470,10 @@ img{max-width:100%}
 
     // 10. footer
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = '400 22px ' + SERIF_CANVAS;
+    ctx.font = '400 26px ' + SERIF_CANVAS;
     ctx.fillStyle = '#B08A52';
-    var foot = data.step >= 2 ? (data.step + '번째 이어진 정미년 연하장') : '2027 정미년 연하장';
-    ctx.fillText(foot, W / 2, 1236);
+    var foot = '당신의 한 해를 진심으로 응원합니다';
+    ctx.fillText(foot, W / 2, 1228);
   }
 
   function downloadBlob(blob, filename){
@@ -1518,8 +1498,7 @@ img{max-width:100%}
       from: ed.from,
       to: ed.to,
       pose: poseKey,
-      msg: ed.msg,
-      step: generatedStep()
+      msg: ed.msg
     };
     var originalLabel = saveBtn.textContent;
     saveBtn.disabled = true;
